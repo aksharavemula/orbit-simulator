@@ -33,3 +33,15 @@ def acceleration(x, y):
     return ax, ay
 
 print(acceleration(R_EARTH + 400,0))
+
+def euler_step(x, y, vx, vy, dt):
+    ax, ay = acceleration(x, y)
+    new_x = x + vx*dt
+    new_y = y + vy*dt
+    new_vx = vx + ax*dt
+    new_vy = vy + ay*dt
+    return new_x, new_y, new_vx, new_vy
+
+r0 = R_EARTH + 400
+v0 = circular_velocity(400)
+print(euler_step(r0, 0, 0, v0, 1))
