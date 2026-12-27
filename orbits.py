@@ -89,3 +89,13 @@ def rk4_step(state, dt):
     return new_state
 
 print(rk4_step(start, 1))
+
+state = [R_EARTH + 400, 0, 0, circular_velocity(400)]
+dt = 60
+steps = int(orbital_period(400) / dt)
+
+for i in range(steps):
+    state = rk4_step(state, dt)
+
+final_altitude = math.sqrt(state[0]**2 + state[1]**2) - R_EARTH
+print(f"RK4 final altitude: {final_altitude:.6f} km")
