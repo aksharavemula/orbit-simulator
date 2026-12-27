@@ -63,3 +63,15 @@ def derivatives(state):
     return [vx, vy, ax, ay]
 
 print(derivatives([R_EARTH + 400, 0, 0, circular_velocity(400)]))
+
+def advance(state, rates, h):
+    return [
+        state[0] + rates[0] * h,
+        state[1] + rates[1] * h,
+        state[2] + rates[2] * h,
+        state[3] + rates[3] * h,
+    ]
+
+start = [R_EARTH + 400, 0, 0, circular_velocity(400)]
+rates = derivatives(start)
+print(advance(start, rates, 1))
