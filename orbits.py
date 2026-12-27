@@ -45,3 +45,14 @@ def euler_step(x, y, vx, vy, dt):
 r0 = R_EARTH + 400
 v0 = circular_velocity(400)
 print(euler_step(r0, 0, 0, v0, 1))
+
+x, y = R_EARTH + 400, 0
+vx, vy = 0, circular_velocity(400)
+dt = 0.1
+steps = int(orbital_period(400) / dt)
+
+for i in range(steps):
+    x, y, vx, vy = euler_step(x, y, vx, vy, dt)
+
+final_altitude = math.sqrt(x**2 + y**2) - R_EARTH
+print(f"Final altitude: {final_altitude:.1f} km")
