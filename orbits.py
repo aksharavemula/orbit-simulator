@@ -75,3 +75,17 @@ def advance(state, rates, h):
 start = [R_EARTH + 400, 0, 0, circular_velocity(400)]
 rates = derivatives(start)
 print(advance(start, rates, 1))
+
+def rk4_step(state, dt):
+    k1 = derivatives(state)
+    k2 = derivatives(advance(state, k1, dt/2))
+    k3 = derivatives(advance(state, k2, dt/2))
+    k4 = derivatives(advance(state, k3, dt))
+
+    new_state = []
+    for i in range(4):
+        average = (k1[i] + 2*k2[i] + 2*k3[i] + k4[i]) / 6
+        new_state.append(state[i] + average * dt)
+    return new_state
+
+print(rk4_step(start, 1))
