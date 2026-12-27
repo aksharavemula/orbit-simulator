@@ -1,4 +1,5 @@
 import math
+import matplotlib.pyplot as plt
 
 MU_EARTH = 398600.4418  # km^3/s^2
 R_EARTH = 6378.137      # km
@@ -91,7 +92,7 @@ def rk4_step(state, dt):
 print(rk4_step(start, 1))
 
 state = [R_EARTH + 400, 0, 0, circular_velocity(400)]
-dt = 60
+dt = 10
 steps = int(orbital_period(400) / dt)
 
 for i in range(steps):
@@ -99,3 +100,23 @@ for i in range(steps):
 
 final_altitude = math.sqrt(state[0]**2 + state[1]**2) - R_EARTH
 print(f"RK4 final altitude: {final_altitude:.6f} km")
+
+state = [R_EARTH + 400, 0, 0, circular_velocity(400)]
+dt = 10
+steps = int(orbital_period(400) / dt)
+xs = [state[0]]
+ys = [state[1]]
+
+for i in range(steps):
+    state = rk4_step(state, dt)
+    xs.append(state[0])
+    ys.append(state[1])
+
+earth = plt.Circle((0, 0), R_EARTH, color="steelblue")
+plt.gca().add_patch(earth)
+plt.plot(xs, ys, color="red", label="RK4")
+plt.axis("equal")
+plt.xlabel("x (km)")
+plt.ylabel("y (km)")
+plt.legend()
+plt.show()
