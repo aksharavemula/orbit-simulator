@@ -25,3 +25,11 @@ T = orbital_period(400)
 print(f"Period: {T / 60: .1f} minutes")
 
 print(orbital_period(35786) / 3600)
+
+def acceleration(x, y):
+    r = math.sqrt(x**2 + y**2)      # distance from Earth's center (Pythagoras)
+    ax = -(MU_EARTH*x/r**3)
+    ay = -(MU_EARTH*y/r**3)
+    return ax, ay
+
+print(acceleration(R_EARTH + 400,0))
