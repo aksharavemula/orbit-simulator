@@ -17,9 +17,11 @@ print(circular_velocity(400))
 
 def orbital_period(altitude_km):
     r = R_EARTH + altitude_km
-    v = math.sqrt(MU_EARTH / r)
+    v = circular_velocity(altitude_km)
     return 2*math.pi*r /v
 
 T = orbital_period(400)
 
 print(f"Period: {T / 60: .1f} minutes")
+
+print(orbital_period(35786) / 3600)
