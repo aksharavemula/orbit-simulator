@@ -56,3 +56,10 @@ for i in range(steps):
 
 final_altitude = math.sqrt(x**2 + y**2) - R_EARTH
 print(f"Final altitude: {final_altitude:.1f} km")
+
+def derivatives(state):
+    x, y, vx, vy = state
+    ax, ay = acceleration(x, y)
+    return [vx, vy, ax, ay]
+
+print(derivatives([R_EARTH + 400, 0, 0, circular_velocity(400)]))
