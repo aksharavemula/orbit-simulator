@@ -112,9 +112,19 @@ for i in range(steps):
     xs.append(state[0])
     ys.append(state[1])
 
+x, y, vx, vy = R_EARTH + 400, 0, 0, circular_velocity(400)
+euler_xs = [x]
+euler_ys = [y]
+
+for i in range(steps):
+    x, y, vx, vy = euler_step(x, y, vx, vy, dt)
+    euler_xs.append(x)
+    euler_ys.append(y)
+
 earth = plt.Circle((0, 0), R_EARTH, color="steelblue")
 plt.gca().add_patch(earth)
 plt.plot(xs, ys, color="red", label="RK4")
+plt.plot(euler_xs, euler_ys, color="orange", label="Euler")
 plt.axis("equal")
 plt.xlabel("x (km)")
 plt.ylabel("y (km)")
