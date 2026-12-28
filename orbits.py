@@ -91,6 +91,14 @@ def simulate_euler(duration, dt):
 circle_xs, circle_ys, circle_final = simulate(1.0, orbital_period(400), 10)
 ellipse_xs, ellipse_ys, ellipse_final = simulate(1.1, 2 * orbital_period(400), 10)
 
+apogee = 0
+for i in range(len(ellipse_xs)):
+    r = math.sqrt(ellipse_xs[i]**2 + ellipse_ys[i]**2)
+    if r > apogee:
+        apogee = r
+
+print(f"Simulated apogee altitude: {apogee - R_EARTH:.3f} km")
+
 earth = plt.Circle((0, 0), R_EARTH, color="steelblue")
 plt.gca().add_patch(earth)
 plt.plot(circle_xs, circle_ys, color="green", label="Circular")
