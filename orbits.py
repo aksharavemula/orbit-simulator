@@ -35,6 +35,16 @@ def acceleration(x, y):
 
 print(acceleration(R_EARTH + 400,0))
 
+def specific_energy(state):
+    x, y, vx, vy = state
+    r = math.sqrt(x**2 + y**2)
+    v = math.sqrt(vx**2 + vy**2)
+    return v**2 / 2 - MU_EARTH / r
+
+def specific_angular_momentum(state):
+    x, y, vx, vy = state
+    return x*vy - y*vx
+
 def euler_step(x, y, vx, vy, dt):
     ax, ay = acceleration(x, y)
     new_x = x + vx*dt
@@ -107,10 +117,21 @@ steps = int(2 * orbital_period(400) / dt)
 xs = [state[0]]
 ys = [state[1]]
 
+start_energy = specific_energy(state)
+start_h = specific_angular_momentum(state)
+
 for i in range(steps):
     state = rk4_step(state, dt)
     xs.append(state[0])
     ys.append(state[1])
+
+end_energy = specific_energy(state)
+print(f"Start energy: {start_energy:.8f}")
+print(f"End energy:   {end_energy:.8f}")
+
+end_h = specific_angular_momentum(state)
+print(f"Start h: {start_h:.6f}")
+print(f"End h:   {end_h:.6f}")
 
 radii = []
 for i in range(len(xs)):
