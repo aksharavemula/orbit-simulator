@@ -76,6 +76,18 @@ def simulate(speed_factor, duration, dt):
 
     return xs, ys, state
 
+def simulate_euler(duration, dt):
+    x, y, vx, vy = R_EARTH + 400, 0, 0, circular_velocity(400)
+    xs = [x]
+    ys = [y]
+
+    for i in range(int(duration / dt)):
+        x, y, vx, vy = euler_step(x, y, vx, vy, dt)
+        xs.append(x)
+        ys.append(y)
+
+    return xs, ys
+
 circle_xs, circle_ys, circle_final = simulate(1.0, orbital_period(400), 10)
 ellipse_xs, ellipse_ys, ellipse_final = simulate(1.1, 2 * orbital_period(400), 10)
 
@@ -83,6 +95,17 @@ earth = plt.Circle((0, 0), R_EARTH, color="steelblue")
 plt.gca().add_patch(earth)
 plt.plot(circle_xs, circle_ys, color="green", label="Circular")
 plt.plot(ellipse_xs, ellipse_ys, color="red", label="Elliptical")
+plt.axis("equal")
+plt.xlabel("x (km)")
+plt.ylabel("y (km)")
+plt.legend()
+plt.show()
+
+euler_xs, euler_ys = simulate_euler(orbital_period(400), 10)
+
+plt.gca().add_patch(plt.Circle((0, 0), R_EARTH, color="steelblue"))
+plt.plot(circle_xs, circle_ys, color="red", label="RK4")
+plt.plot(euler_xs, euler_ys, color="orange", label="Euler")
 plt.axis("equal")
 plt.xlabel("x (km)")
 plt.ylabel("y (km)")
