@@ -99,6 +99,14 @@ for i in range(len(ellipse_xs)):
 
 print(f"Simulated apogee altitude: {apogee - R_EARTH:.3f} km")
 
+start = [R_EARTH + 400, 0, 0, 1.1 * circular_velocity(400)]
+
+energy_change = specific_energy(ellipse_final) - specific_energy(start)
+h_change = specific_angular_momentum(ellipse_final) - specific_angular_momentum(start)
+
+print(f"Change in energy: {energy_change:.2e} km^2/s^2")
+print(f"Change in angular momentum: {h_change:.2e} km^2/s")
+
 earth = plt.Circle((0, 0), R_EARTH, color="steelblue")
 plt.gca().add_patch(earth)
 plt.plot(circle_xs, circle_ys, color="green", label="Circular")
