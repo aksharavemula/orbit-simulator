@@ -112,6 +112,12 @@ for i in range(steps):
     xs.append(state[0])
     ys.append(state[1])
 
+radii = []
+for i in range(len(xs)):
+    radii.append(math.sqrt(xs[i]**2 + ys[i]**2))
+
+print(max(radii) - R_EARTH)
+
 x, y, vx, vy = R_EARTH + 400, 0, 0, circular_velocity(400)
 euler_xs = [x]
 euler_ys = [y]
